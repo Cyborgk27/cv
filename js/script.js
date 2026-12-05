@@ -1,8 +1,22 @@
 /* ==========================================================================
-   CV INTERACTIVO — FILTRO DE EXPERIENCIA
+   CV INTERACTIVO — DESCARGA DEL PDF Y FILTRO DE EXPERIENCIA
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', initJobFilter);
+document.addEventListener('DOMContentLoaded', () => {
+    initPdfLinks();
+    initJobFilter();
+});
+
+/* Al abrir index.html con file:// los navegadores ignoran `download`.
+   En ese caso abrimos el PDF en otra pestaña para que la acción sea visible. */
+function initPdfLinks() {
+    if (window.location.protocol !== 'file:') return;
+
+    document.querySelectorAll('a[href$=".pdf"]').forEach(link => {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener');
+    });
+}
 
 function initJobFilter() {
     const buttons = Array.from(document.querySelectorAll('.filter-btn'));

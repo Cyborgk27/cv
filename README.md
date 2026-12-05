@@ -78,6 +78,17 @@ python scripts/build.py
 
 3. Revisa `index.html` y `dist/Kevin_Cepeda_CV.pdf`, y haz commit de **ambos** junto con el JSON y el `.tex`.
 
+### Probar el sitio en local
+
+No abras `index.html` con doble clic: sirve el repo por HTTP para que el PDF se descargue con su nombre.
+
+```bash
+python -m http.server 8000
+# http://localhost:8000/
+```
+
+Con `file://` algunos navegadores ignoran el atributo `download`; en ese caso el PDF se abre en el visor o en otra pestaña.
+
 ### Reglas de contenido
 
 - **Fechas reales y verificables.** Deben coincidir con LinkedIn; si no, un background check lo detecta.
