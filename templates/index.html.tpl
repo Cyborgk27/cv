@@ -50,7 +50,7 @@
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    <div class="page">
+    <div class="page page--top">
         <header class="masthead">
             <a class="brand" href="#main" aria-label="{{NAME}}, ir al inicio">
                 <span class="brand-mark" aria-hidden="true">KC</span>
@@ -67,8 +67,10 @@
 
             <a class="nav-cta" href="{{PDF_HREF}}" download>CV en PDF</a>
         </header>
+    </div>
 
-        <header class="hero">
+    <header class="hero">
+        <div class="hero-inner">
             <div class="hero-copy">
                 <p class="hero-role">{{SUBTITLE}}</p>
                 <h1>{{NAME}}</h1>
@@ -90,8 +92,10 @@
             <div class="bento" role="group" aria-label="Clientes y empleadores">
                 {{CLIENTS}}
             </div>
-        </header>
+        </div>
+    </header>
 
+    <div class="page">
         <main id="main">
             <div class="layout">
                 <div class="col-main">

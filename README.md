@@ -52,6 +52,7 @@ cv/
 Identidad **dossier técnico + bento de clientes**, no el portafolio "terminal" genérico:
 
 - **Bento asimétrico** con los logos de Banco Guayaquil, Integrity Solutions, Viamatica, Agrosoft Latam, Intecav/BVG, Banco Machala y ARCSA. Banco Guayaquil ocupa la tarjeta 2×2 y es el único bloque con color pleno; el resto de logos se muestra en color atenuado y se revela al hover.
+- **Hero full-bleed:** banda verde papel de borde a borde y bento que llega al borde derecho en desktop; el texto sigue alineado a la retícula de 1200 px.
 - **Paleta:** papel `#f3f4ef`, tinta `#101613`, verde pino `#0f4b3a` y el magenta de Banco Guayaquil solo dentro de su tarjeta.
 - **Tipografía:** Newsreader (nombre y titulares), Instrument Sans (texto) e IBM Plex Mono únicamente para fechas y cifras.
 - **Light-first**, sin toggle de tema: mejor para reclutadores, capturas y adjuntos.

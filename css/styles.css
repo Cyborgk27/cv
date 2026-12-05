@@ -10,6 +10,7 @@
 :root {
     --paper: #f3f4ef;
     --plate: #fbfbf8;
+    --hero-bg: #e9ede3;
     --ink: #101613;
     --ink-2: #4a544f;
     --rule: #d8dcd4;
@@ -111,6 +112,10 @@ button {
     padding: 0 var(--gutter) 32px;
 }
 
+.page--top {
+    padding-bottom: 0;
+}
+
 /* --------------------------------------------------------------------------
    3. MASTHEAD
    -------------------------------------------------------------------------- */
@@ -119,7 +124,6 @@ button {
     align-items: center;
     gap: 32px;
     min-height: 76px;
-    border-bottom: 1px solid var(--rule);
 }
 
 .brand {
@@ -187,11 +191,26 @@ button {
    4. HERO
    -------------------------------------------------------------------------- */
 .hero {
+    background-color: var(--hero-bg);
+    border-bottom: 1px solid var(--rule);
+}
+
+.hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 56px;
-    padding: 60px 0 52px;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 60px var(--gutter) 52px;
     align-items: start;
+}
+
+@media (min-width: 941px) {
+    .hero-inner {
+        max-width: none;
+        padding-left: max(var(--gutter), calc((100% - (var(--page) - 2 * var(--gutter))) / 2));
+        padding-right: 24px;
+    }
 }
 
 .hero-role {
@@ -552,8 +571,7 @@ img[src*="intecav-bvg"] {
     grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
     gap: 64px;
     margin-top: 0;
-    padding-top: 44px;
-    border-top: 1px solid var(--rule);
+    padding-top: 48px;
 }
 
 .section {
@@ -1103,7 +1121,7 @@ img[src*="intecav-bvg"] {
         --gutter: 28px;
     }
 
-    .hero {
+    .hero-inner {
         gap: 36px;
     }
 
@@ -1117,10 +1135,10 @@ img[src*="intecav-bvg"] {
 }
 
 @media (max-width: 940px) {
-    .hero {
+    .hero-inner {
         grid-template-columns: 1fr;
         gap: 44px;
-        padding: 52px 0 48px;
+        padding: 52px var(--gutter) 48px;
     }
 
     .hero h1 {
@@ -1222,7 +1240,7 @@ img[src*="intecav-bvg"] {
         display: none;
     }
 
-    .hero {
+    .hero-inner {
         padding-top: 40px;
     }
 
@@ -1289,6 +1307,7 @@ img[src*="intecav-bvg"] {
     :root {
         --paper: #ffffff;
         --plate: #ffffff;
+        --hero-bg: #ffffff;
         --ink: #000000;
         --ink-2: #333333;
         --rule: #cccccc;
@@ -1318,7 +1337,13 @@ img[src*="intecav-bvg"] {
     }
 
     .hero {
+        background: none;
+        border: 0;
+    }
+
+    .hero-inner {
         display: block;
+        max-width: none;
         padding: 0 0 12pt;
     }
 
