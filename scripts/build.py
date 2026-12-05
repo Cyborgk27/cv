@@ -2,9 +2,11 @@
 """Orquesta la generacion del sitio y del CV imprimible.
 
 Uso:
-    python scripts/build.py                 # regenera index.html + dist/*.pdf
+    python scripts/build.py                 # regenera index.html + dist/*.pdf (LaTeX)
     python scripts/build.py --check         # valida que el sitio este sincronizado
     python scripts/build.py --site-only
+
+Requiere Tectonic para el PDF: python scripts/setup_tex.py
 """
 from __future__ import annotations
 

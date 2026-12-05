@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.tools/
 .lo_profile/
 *.bak
 .DS_Store

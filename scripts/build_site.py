@@ -83,50 +83,113 @@ def fmt_duration(months: int) -> str:
     return " y ".join(parts) if parts else "1 mes"
 
 
-def icon(name: str, extra_class: str = "") -> str:
-    cls = f"material-symbols-rounded {extra_class}".strip()
-    return f'<span class="{cls}" aria-hidden="true">{esc(name)}</span>'
-
-
 # --------------------------------------------------------------------------
 # Renderizadores
 # --------------------------------------------------------------------------
+def render_actions(cv: dict, pdf_href: str) -> str:
+    person = cv["person"]
+    items = [
+        ("btn btn--primary", pdf_href, "Descargar CV", ' download'),
+        ("btn", f'https://wa.me/{person["whatsapp"]}', "WhatsApp", ' target="_blank" rel="noopener noreferrer"'),
+        ("btn", f'mailto:{person["email"]}', "Email", ""),
+    ]
+    return "\n                    ".join(
+        f'<a class="{cls}" href="{esc(href)}"{extra}>{esc(label)}</a>'
+        for cls, href, label, extra in items
+    )
+
+
+def render_contact_actions(cv: dict, pdf_href: str) -> str:
+    person = cv["person"]
+    return f"""<a class="btn btn--light" href="mailto:{esc(person["email"])}">Escribir un correo</a>
+                    <a class="btn btn--ghost-light" href="https://wa.me/{esc(person["whatsapp"])}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="btn btn--ghost-light" href="{esc(person["links"]["linkedin"])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="btn btn--ghost-light" href="{esc(person["links"]["github"])}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a class="contact-pdf" href="{esc(pdf_href)}" download>Descargar CV en PDF</a>"""
+
+
+def render_facts(cv: dict) -> str:
+    return "\n                    ".join(
+        f"<li>{esc(fact)}</li>" for fact in cv.get("facts", [])
+    )
+
+
 def render_profile(cv: dict) -> str:
     return f'<p class="profile-text">{esc(cv["profile"])}</p>'
 
 
-def render_actions(cv: dict, pdf_href: str) -> str:
-    person = cv["person"]
-    items = [
-        (icon("code"), "GitHub", person["links"]["github"], True),
-        (icon("work"), "LinkedIn", person["links"]["linkedin"], True),
-        (icon("chat"), "WhatsApp", f'https://wa.me/{person["whatsapp"]}', True),
-        (icon("mail"), "Email", f'mailto:{person["email"]}', False),
-        (icon("download"), "PDF", pdf_href, False),
-    ]
-    out = []
-    for ico, label, href, blank in items:
-        extra = ' target="_blank" rel="noopener noreferrer"' if blank else ' download' if label == "PDF" else ""
-        out.append(
-            f'<a class="action" href="{esc(href)}"{extra} title="{esc(label)}">{ico}<span>{esc(label)}</span></a>'
-        )
-    return "\n                            ".join(out)
+def render_clients(cv: dict) -> str:
+    tiles = []
+    for client in cv.get("clients", []):
+        feature = bool(client.get("feature"))
+        tone = client.get("tone", "plain")
+        classes = ["tile"]
+        if tone == "brand":
+            classes.append("tile--brand")
+        if feature:
+            classes.append("tile--feature")
+        if not client.get("logo"):
+            classes.append("tile--mark")
 
+        if client.get("logo"):
+            logo = (
+                f'<img class="logo" src="{esc(client["logo"])}" '
+                f'alt="{esc(client["name"])}" decoding="async" />'
+            )
+        else:
+            logo = f'<p class="wordmark">{esc(client.get("mark") or client["name"])}</p>'
 
-def render_stats(cv: dict) -> str:
-    return "\n                ".join(
-        f'<li class="stat"><span class="stat-value">{esc(s["value"])}</span>'
-        f'<span class="stat-label">{esc(s["label"])}</span></li>'
-        for s in cv.get("stats", [])
+        if feature:
+            metrics = "".join(
+                f'<div><dt>{esc(m["value"])}</dt><dd>{esc(m["label"])}</dd></div>'
+                for m in client.get("metrics", [])
+            )
+            metric_block = f'<dl class="tile-metrics">{metrics}</dl>' if metrics else ""
+            tiles.append(
+                f"""<article class="{' '.join(classes)}">
+                    <p class="tile-relation">{esc(client.get('relationship', ''))}</p>
+                    {logo}
+                    <div class="tile-foot">
+                        <p class="tile-context">{esc(client.get('context', ''))}</p>
+                        {metric_block}
+                    </div>
+                </article>"""
+            )
+        elif client.get("logo"):
+            tiles.append(
+                f"""<article class="{' '.join(classes)}">
+                    {logo}
+                    <p class="tile-context">{esc(client.get('context', ''))}</p>
+                </article>"""
+            )
+        else:
+            tiles.append(
+                f"""<article class="{' '.join(classes)}">
+                    {logo}
+                    <p class="tile-context">{esc(client.get('context', ''))}</p>
+                </article>"""
+            )
+
+    availability = cv.get("availability", {})
+    tiles.append(
+        f"""<a class="tile tile--available" href="#contact">
+                    <p class="tile-relation">Disponible</p>
+                    <p class="available-title">{esc(availability.get('tile_title', 'Nuevos proyectos'))}</p>
+                    <p class="tile-context">{esc(availability.get('tile_detail', ''))}</p>
+                    <span class="available-link">{esc(availability.get('cta', 'Hablemos'))}</span>
+                </a>"""
     )
+    return "\n                ".join(tiles)
 
 
 def render_filters(cv: dict) -> str:
     parts = []
     for idx, item in enumerate(cv["filters"]):
-        active = " active" if idx == 0 else ""
+        active = idx == 0
         parts.append(
-            f'<button class="filter-btn{active}" data-filter="{esc(item["id"])}">{esc(item["label"])}</button>'
+            f'<button class="filter-btn{" is-active" if active else ""}" '
+            f'type="button" data-filter="{esc(item["id"])}" '
+            f'aria-pressed="{"true" if active else "false"}">{esc(item["label"])}</button>'
         )
     return "\n                        ".join(parts)
 
@@ -140,7 +203,7 @@ def render_experience(cv: dict) -> str:
         current = any(j["current"] for j in jobs)
         end = max(ends) if ends else None
         months = months_between(start, end)
-        meta = f"{fmt_range(start, end, current)} · {fmt_duration(months)}"
+        meta = f"{fmt_range(start, end, current)}, {fmt_duration(months)}"
 
         positions = []
         for job in jobs:
@@ -190,12 +253,11 @@ def render_projects(cv: dict) -> str:
         if project.get("url"):
             link = (
                 f'\n                    <a class="project-link" href="{esc(project["url"])}" target="_blank" '
-                f'rel="noopener noreferrer">{icon("arrow_outward")} ver proyecto</a>'
+                f'rel="noopener noreferrer">Ver proyecto</a>'
             )
         cards.append(
             f"""                <article class="project-card">
                     <div class="project-head">
-                        {icon(project.get("icon", "folder_special"), "project-icon")}
                         <h3 class="project-name">{esc(project['name'])}</h3>
                         <span class="badge">{esc(project.get('badge', ''))}</span>
                     </div>
@@ -206,16 +268,23 @@ def render_projects(cv: dict) -> str:
     return "\n\n".join(cards)
 
 
+def render_services(cv: dict) -> str:
+    return "\n".join(
+        f"""                    <article class="service">
+                        <h3>{esc(service['title'])}</h3>
+                        <p>{esc(service['description'])}</p>
+                    </article>"""
+        for service in cv.get("services", [])
+    )
+
+
 def render_skills(cv: dict) -> str:
     groups = []
     for category in cv["skills"].get("categories", []):
-        chips = "".join(
-            f'<li class="chip">{icon(tag["icon"])}{esc(tag["name"])}</li>'
-            for tag in category["tags"]
-        )
+        chips = "".join(f"<li>{esc(tag['name'])}</li>" for tag in category["tags"])
         groups.append(
             f"""                <div class="skill-group">
-                    <h3 class="skill-group-title">{icon(category['icon'])}{esc(category['label'])}</h3>
+                    <h3 class="skill-group-title">{esc(category['label'])}</h3>
                     <ul class="chips">{chips}</ul>
                 </div>"""
         )
@@ -233,7 +302,7 @@ def render_certifications(cv: dict) -> str:
 def render_languages(cv: dict) -> str:
     return "\n                        ".join(
         f'<li class="lang-item"><strong>{esc(l["name"])}</strong>'
-        f'<span class="lang-meta">{esc(l.get("display") or l["level"])}</span></li>'
+        f'<span class="lang-meta">{esc(l.get("level") or l.get("display") or "")}</span></li>'
         for l in cv.get("languages", [])
     )
 
@@ -286,6 +355,17 @@ def build_jsonld(cv: dict, site_url: str) -> str:
             "@type": "CollegeOrUniversity",
             "name": cv["education"][0]["institution"],
         },
+        "makesOffer": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": service["title"],
+                    "description": service["description"],
+                },
+            }
+            for service in cv.get("services", [])
+        ],
     }
     payload = json.dumps(data, ensure_ascii=False, indent=2)
     return payload.replace("</", "<\\/")
@@ -302,8 +382,8 @@ def build_manifest(cv: dict) -> str:
         "description": person["seo"]["description"],
         "start_url": "./",
         "display": "standalone",
-        "background_color": "#0b0f14",
-        "theme_color": "#0b0f14",
+        "background_color": "#F3F4EF",
+        "theme_color": "#F3F4EF",
         "icons": [
             {"src": "assets/icons/favicon-32.png", "sizes": "32x32", "type": "image/png"},
             {"src": "assets/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
@@ -338,6 +418,7 @@ def render(lang: str = "es") -> dict[str, str]:
         tpl = fh.read()
 
     person = cv["person"]
+    availability = cv.get("availability", {})
     site_url = cv["meta"].get("site_url", "https://cyborgk27.github.io/cv/")
     if not site_url.endswith("/"):
         site_url += "/"
@@ -348,6 +429,7 @@ def render(lang: str = "es") -> dict[str, str]:
         "PAGE_TITLE": f'{person["name"]} | {person["subtitle"]}',
         "NAME": esc(person["name"]),
         "SUBTITLE": esc(person["subtitle"]),
+        "TAGLINE": esc(person.get("tagline", "")),
         "LOCATION": esc(person["location"]),
         "META_DESCRIPTION": esc(person["seo"]["description"]),
         "META_KEYWORDS": esc(person["seo"]["keywords"]),
@@ -356,11 +438,16 @@ def render(lang: str = "es") -> dict[str, str]:
         "UPDATED": esc(fmt_updated(cv["meta"]["updated"])),
         "JSONLD": build_jsonld(cv, site_url),
         "ACTIONS": render_actions(cv, pdf_href),
-        "STATS": render_stats(cv),
+        "CONTACT_ACTIONS": render_contact_actions(cv, pdf_href),
+        "FACTS": render_facts(cv),
+        "CLIENTS": render_clients(cv),
+        "AVAILABILITY_STATUS": esc(availability.get("status", "")),
+        "AVAILABILITY_DETAIL": esc(availability.get("detail", "")),
         "PROFILE": render_profile(cv),
         "FILTERS": render_filters(cv),
         "EXPERIENCE": render_experience(cv),
         "PROJECTS": render_projects(cv),
+        "SERVICES": render_services(cv),
         "SKILLS": render_skills(cv),
         "CERTIFICATIONS": render_certifications(cv),
         "EDUCATION": render_education(cv),

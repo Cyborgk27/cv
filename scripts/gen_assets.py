@@ -25,6 +25,10 @@ SIZES = [
 ]
 
 
+def file_url(path: str) -> str:
+    return "file:///" + path.replace(os.sep, "/")
+
+
 def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
@@ -43,16 +47,24 @@ def main() -> int:
         page = browser.new_page()
 
         page.set_viewport_size({"width": 1200, "height": 630})
-        page.goto("file:///" + OG_SOURCE.replace(os.sep, "/"))
+        page.goto(file_url(OG_SOURCE))
+        page.evaluate("document.fonts.ready.then(() => true)")
         page.wait_for_timeout(500)
         page.screenshot(path=os.path.join(ASSETS, "og", "og-image.png"))
         print("assets/og/og-image.png")
 
         for size, name in SIZES:
             page.set_viewport_size({"width": size, "height": size})
-            page.goto("file:///" + ICON_SVG.replace(os.sep, "/"))
+            page.set_content(
+                "<style>html,body{margin:0;background:transparent}"
+                f"img{{display:block;width:{size}px;height:{size}px}}"
+                f'</style><img src="{file_url(ICON_SVG)}" alt="">'
+            )
             page.wait_for_timeout(300)
-            page.screenshot(path=os.path.join(ASSETS, "icons", name))
+            page.screenshot(
+                path=os.path.join(ASSETS, "icons", name),
+                omit_background=True,
+            )
             print(f"assets/icons/{name}")
 
         browser.close()

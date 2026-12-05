@@ -1,0 +1,113 @@
+% !TEX program = xelatex
+% Plantilla del CV imprimible. Los bloques delimitados por marcadores
+% son reemplazados por scripts/build_pdf.py a partir de data/cv.es.json.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=1.55cm,top=1.3cm,bottom=1.3cm,footskip=0.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{libertinus}
+
+\definecolor{ink}{HTML}{101613}
+\definecolor{muted}{HTML}{4A544F}
+\definecolor{accent}{HTML}{0F4B3A}
+\definecolor{rule}{HTML}{C9CFC6}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent,
+    pdfauthor={Kevin Cepeda},
+    pdftitle={Kevin Cepeda - CV},
+    pdfsubject={Ingeniero de Software Full Stack},
+    pdfkeywords={.NET 8, Angular, C\#, SQL Server, Azure DevOps, Checkmarx, OpenTelemetry}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+\raggedbottom
+
+\titleformat{\section}
+    {\normalfont\sffamily\bfseries\fontsize{9.8}{11.5}\selectfont\color{accent}}
+    {}{0pt}{}
+    [\vspace{2pt}{\color{rule}\hrule height 0.45pt}]
+\titlespacing*{\section}{0pt}{7.5pt}{4pt}
+
+\setlist[itemize]{
+    leftmargin=1.05em,
+    itemsep=1.2pt,
+    topsep=2pt,
+    parsep=0pt,
+    label=\textbullet
+}
+
+\newcommand{\cvgroup}[3]{%
+    \vspace{3.5pt}%
+    \noindent{\bfseries #1}\hfill{\footnotesize\color{muted}#2\enspace(#3)}\par
+}
+
+\newcommand{\cvprogress}[1]{%
+    \noindent{\footnotesize\itshape\color{muted}#1}\par
+}
+
+\newcommand{\cvrole}[3]{%
+    \noindent{\itshape #1}\hfill{\footnotesize\color{muted}#2}\par
+    \if\relax\detokenize{#3}\relax\else
+        \noindent{\footnotesize\color{muted}#3}\par
+    \fi
+}
+
+\newcommand{\cvproject}[4]{%
+    \vspace{2.5pt}%
+    \noindent{\bfseries #1}\hfill{\footnotesize\color{muted}#2}\par
+    {\fontsize{9.2}{11.4}\selectfont #3\par}%
+    \vspace{1pt}%
+    {\fontsize{8.1}{10}\selectfont\color{muted}#4\par}%
+}
+
+\newcommand{\cvskill}[2]{%
+    \noindent{\bfseries #1:} #2\par
+    \vspace{1.4pt}%
+}
+
+\begin{document}
+
+%% CV:HEADER
+%% /CV:HEADER
+
+\section*{Perfil}
+%% CV:PROFILE
+%% /CV:PROFILE
+
+\section*{Experiencia}
+%% CV:EXPERIENCE
+%% /CV:EXPERIENCE
+
+\section*{Proyectos seleccionados}
+%% CV:PROJECTS
+%% /CV:PROJECTS
+
+\section*{Educación}
+%% CV:EDUCATION
+%% /CV:EDUCATION
+
+\section*{Habilidades}
+%% CV:SKILLS
+%% /CV:SKILLS
+
+\section*{Certificaciones}
+%% CV:CERTIFICATIONS
+%% /CV:CERTIFICATIONS
+
+\section*{Idiomas}
+%% CV:LANGUAGES
+%% /CV:LANGUAGES
+
+\end{document}

@@ -4,17 +4,19 @@
 <head>
     <meta charset="utf-8" />
     <title>OG image — Kevin Cepeda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
     <style>
         :root {
-            --bg: #0b0f14;
-            --surface: #11161d;
-            --surface-2: #161d26;
-            --text: #e6edf3;
-            --muted: #8b949e;
-            --accent: #22d3ee;
-            --accent-2: #34d399;
-            --border: #1f2937;
-            --border-strong: #2d3748;
+            --paper: #f3f4ef;
+            --plate: #fbfbf8;
+            --ink: #101613;
+            --muted: #4a544f;
+            --rule: #d8dcd4;
+            --pine: #0f4b3a;
+            --magenta: #d2006e;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -23,179 +25,183 @@
             width: 1200px;
             height: 630px;
             overflow: hidden;
-            background-color: var(--bg);
-            font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-            color: var(--text);
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
         }
 
-        .glow {
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.16), transparent 45%),
-                radial-gradient(circle at 88% 92%, rgba(52, 211, 153, 0.14), transparent 45%);
+        .frame {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: 44px 60px 40px;
         }
 
-        .grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(circle at 50% 40%, #000 35%, transparent 78%);
-        }
-
-        .terminal {
-            position: absolute;
-            left: 80px;
-            top: 105px;
-            width: 1040px;
-            height: 420px;
-            background-color: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95);
-            overflow: hidden;
-        }
-
-        .bar {
+        .masthead {
             display: flex;
             align-items: center;
-            gap: 10px;
-            height: 54px;
-            padding: 0 22px;
-            background-color: var(--surface-2);
-            border-bottom: 1px solid var(--border);
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+            font-size: 17px;
         }
 
-        .dot { width: 12px; height: 12px; border-radius: 50%; }
-        .r { background-color: #ff5f57; }
-        .y { background-color: #febc2e; }
-        .g { background-color: #28c840; }
-
-        .path {
-            margin-left: 12px;
-            font-family: Consolas, "JetBrains Mono", ui-monospace, monospace;
-            font-size: 16px;
-            color: var(--muted);
-        }
-
-        .path b { color: var(--accent-2); font-weight: 600; }
-
-        .body {
-            display: flex;
-            align-items: center;
-            gap: 34px;
-            height: 366px;
-            padding: 0 48px;
-        }
-
-        .avatar {
-            width: 128px;
-            height: 128px;
-            border-radius: 26px;
+        .mark {
             display: grid;
             place-items: center;
-            border: 2px solid var(--border-strong);
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(52, 211, 153, 0.18));
-            font-family: Consolas, ui-monospace, monospace;
-            font-size: 52px;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 1px;
-            flex: 0 0 auto;
+            width: 38px;
+            height: 38px;
+            background-color: var(--pine);
+            color: var(--paper);
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 19px;
+            font-weight: 600;
         }
 
-        h1 {
-            font-size: 62px;
-            font-weight: 800;
-            letter-spacing: -1.6px;
-            line-height: 1.02;
+        .masthead b { font-weight: 600; }
+
+        .url {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 452px;
+            gap: 54px;
+            align-items: center;
+            flex: 1;
+            padding-top: 28px;
         }
 
         .role {
-            margin-top: 10px;
-            font-family: Consolas, "JetBrains Mono", ui-monospace, monospace;
-            font-size: 23px;
+            font-size: 17px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: "Newsreader", Georgia, serif;
+            font-size: 92px;
+            font-weight: 500;
+            line-height: 0.86;
+            letter-spacing: -3.4px;
+        }
+
+        .line {
+            max-width: 34ch;
+            margin-top: 26px;
+            font-size: 21px;
+            line-height: 1.45;
             color: var(--muted);
         }
 
-        .role span { color: var(--accent); }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 26px;
-        }
-
-        .chip {
-            font-family: Consolas, "JetBrains Mono", ui-monospace, monospace;
-            font-size: 17px;
-            color: var(--text);
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            padding: 7px 14px;
-        }
-
-        .chip.hot { color: var(--accent); border-color: rgba(34, 211, 238, 0.55); }
-
-        .footer {
-            position: absolute;
-            left: 80px;
-            right: 80px;
-            bottom: 52px;
+        .status {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            font-family: Consolas, "JetBrains Mono", ui-monospace, monospace;
-            font-size: 18px;
-            color: var(--muted);
+            gap: 10px;
+            margin-top: 28px;
+            font-size: 16px;
+            color: var(--ink);
         }
 
-        .footer .url { color: var(--accent); }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--pine);
+            box-shadow: 0 0 0 6px rgba(15, 75, 58, 0.12);
+        }
 
-        .status { display: flex; align-items: center; gap: 10px; }
-        .pulse {
-            width: 10px; height: 10px; border-radius: 50%;
-            background-color: var(--accent-2);
-            box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.18);
+        .bento {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 304px;
+            padding: 24px;
+            background-color: var(--magenta);
+            border-radius: 16px;
+            color: #fff;
+        }
+
+        .feature .label {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .feature img {
+            width: 74%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .feature .caption {
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .plate {
+            display: grid;
+            place-items: center;
+            height: 112px;
+            padding: 16px;
+            background-color: var(--plate);
+            border: 1px solid var(--rule);
+            border-radius: 12px;
+        }
+
+        .plate img {
+            max-width: 100%;
+            max-height: 38px;
+            object-fit: contain;
+            filter: grayscale(0.45);
         }
     </style>
 </head>
 
 <body>
-    <div class="glow"></div>
-    <div class="grid"></div>
-
-    <div class="terminal">
-        <div class="bar">
-            <span class="dot r"></span>
-            <span class="dot y"></span>
-            <span class="dot g"></span>
-            <span class="path">kevin@guayaquil:~$ <b>whoami</b></span>
+    <div class="frame">
+        <div class="masthead">
+            <span class="mark">KC</span>
+            <b>Kevin Cepeda</b>
+            <span class="url">cyborgk27.github.io/cv</span>
         </div>
 
-        <div class="body">
-            <div class="avatar">KC</div>
+        <div class="main">
             <div>
-                <h1>Kevin Cepeda</h1>
-                <p class="role"><span>&gt;</span> Full Stack Developer · .NET 8 &amp; Angular</p>
-                <div class="chips">
-                    <span class="chip hot">Banca</span>
-                    <span class="chip hot">Seguridad</span>
-                    <span class="chip">Observabilidad</span>
-                    <span class="chip">Azure DevOps</span>
-                    <span class="chip">Angular 21</span>
+                <p class="role">Ingeniero de Software · Full Stack (.NET 8 / Angular)</p>
+                <h1>Kevin<br />Cepeda</h1>
+                <p class="line">Banca, seguridad de aplicaciones y observabilidad. Hoy en Banco Guayaquil.</p>
+                <p class="status"><span class="dot"></span> Disponible para nuevos proyectos</p>
+            </div>
+
+            <div class="bento">
+                <div class="feature">
+                    <span class="label">Cliente actual</span>
+                    <img src="../logos/banco-guayaquil.svg" alt="Banco Guayaquil" />
+                    <span class="caption">Banca · Sistemas de RR.HH.</span>
+                </div>
+                <div class="row">
+                    <div class="plate"><img src="../logos/integrity-solutions.png" alt="Integrity Solutions" /></div>
+                    <div class="plate"><img src="../logos/viamatica.png" alt="Viamatica" /></div>
+                    <div class="plate"><img src="../logos/intecav-bvg.png" alt="Intecav · BVG" /></div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="footer">
-        <span class="status"><span class="pulse"></span> Disponible para oportunidades</span>
-        <span class="url">cyborgk27.github.io/cv</span>
     </div>
 </body>
 

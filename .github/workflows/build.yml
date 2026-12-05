@@ -25,16 +25,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar LibreOffice y fuentes compatibles
+      - name: Instalar poppler (verificación del PDF)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libreoffice-writer fonts-liberation fonts-crosextra-carlito poppler-utils
+          sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Cache de Tectonic
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tools/tectonic
+            ~/.cache/Tectonic
+          key: tectonic-${{ runner.os }}-${{ hashFiles('scripts/setup_tex.py') }}
+
+      - name: Instalar Tectonic
+        run: python scripts/setup_tex.py
 
       - name: Validar sincronización del sitio
         run: python scripts/build.py --check
 
-      - name: Generar CV (sitio + PDF)
+      - name: Generar CV (sitio + PDF LaTeX)
         run: python scripts/build.py
 
       - name: Verificar paginación del PDF (máximo 2 páginas)

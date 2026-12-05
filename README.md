@@ -1,17 +1,17 @@
-# 📄 Kevin Cepeda — CV Web + CV Imprimible
+# 📄 Kevin Cepeda — CV Web + CV LaTeX
 
 [![Live Demo](https://img.shields.io/badge/demo-en%20vivo-brightgreen?style=for-the-badge&logo=githubpages)](https://cyborgk27.github.io/cv/)
 [![PDF](https://img.shields.io/badge/CV-PDF-red?style=for-the-badge&logo=adobeacrobatreader)](https://cyborgk27.github.io/cv/dist/Kevin_Cepeda_CV.pdf)
 [![LinkedIn](https://img.shields.io/badge/linkedin-conectar-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/kevincepeda27/)
 
-Currículum de **Kevin Cepeda** — Full Stack Developer (.NET / Angular) con foco en banca, seguridad de aplicaciones y observabilidad.
+Currículum de **Kevin Cepeda** — Ingeniero de Software Full Stack (.NET 8 / Angular) con foco en banca, seguridad de aplicaciones y observabilidad.
 
-Este repositorio mantiene **dos salidas desde una sola fuente de verdad**:
+El repositorio mantiene **dos salidas desde una sola fuente de verdad**:
 
 | Salida | Archivo | Uso |
 |---|---|---|
 | CV web interactivo | `index.html` | Compartir por LinkedIn / WhatsApp |
-| CV imprimible | `dist/Kevin_Cepeda_CV.pdf` | Postulaciones y ATS |
+| CV imprimible (LaTeX) | `dist/Kevin_Cepeda_CV.pdf` | Postulaciones y ATS |
 
 **Demo:** [cyborgk27.github.io/cv](https://cyborgk27.github.io/cv/) · **PDF:** [descargar](https://cyborgk27.github.io/cv/dist/Kevin_Cepeda_CV.pdf)
 
@@ -22,23 +22,24 @@ Este repositorio mantiene **dos salidas desde una sola fuente de verdad**:
 ```
 cv/
 ├─ data/
-│  └─ cv.es.json            ← ÚNICA fuente de verdad (contenido)
+│  └─ cv.es.json              ← ÚNICA fuente de verdad (contenido)
 ├─ templates/
-│  ├─ index.html.tpl        ← maqueta del sitio (placeholders {{KEY}})
-│  └─ cv-harvard.odt        ← plantilla de impresión con marcadores <!--CV:*-->
+│  ├─ index.html.tpl          ← maqueta del sitio (placeholders {{KEY}})
+│  └─ cv.tex                  ← plantilla LaTeX (marcadores %% CV:KEY)
 ├─ scripts/
-│  ├─ build.py              ← orquesta todo
-│  ├─ build_site.py         ← JSON + tpl → index.html + SEO
-│  ├─ build_pdf.py          ← JSON + odt → dist/*.odt + *.pdf
-│  ├─ gen_assets.py         ← opcional: regenera OG image y favicons
-│  └─ init_template.py      ← utilidad de un solo uso (inserta marcadores en el ODT)
+│  ├─ build.py                ← orquesta todo
+│  ├─ build_site.py           ← JSON + tpl → index.html + SEO
+│  ├─ build_pdf.py            ← JSON + tex → dist/*.tex + *.pdf
+│  ├─ setup_tex.py            ← descarga Tectonic portátil (sin admin)
+│  └─ gen_assets.py           ← opcional: regenera OG image y favicons
 ├─ assets/
-│  ├─ icons/                ← favicon.svg, favicon-32/16.png, apple-touch-icon.png
-│  └─ og/                   ← og-source.html + og-image.png (1200×630)
+│  ├─ logos/                  ← logos de clientes y empleadores
+│  ├─ icons/                  ← favicon.svg, favicon-32/16.png, apple-touch-icon.png
+│  └─ og/                     ← og-source.html + og-image.png (1200×630)
 ├─ dist/
-│  ├─ Kevin_Cepeda_CV.pdf   ← generado
-│  └─ Kevin_Cepeda_CV.odt   ← generado
-├─ index.html               ← GENERADO (no editar a mano)
+│  ├─ Kevin_Cepeda_CV.tex     ← generado (editable para ajustes puntuales)
+│  └─ Kevin_Cepeda_CV.pdf     ← generado
+├─ index.html                 ← GENERADO (no editar a mano)
 ├─ robots.txt · sitemap.xml · site.webmanifest   ← GENERADOS
 ├─ css/ · js/
 └─ .github/workflows/build.yml
@@ -48,22 +49,25 @@ cv/
 
 ## 🎨 Diseño
 
-Tema **terminal / dev**, no corporativo:
+Identidad **dossier técnico + bento de clientes**, no el portafolio "terminal" genérico:
 
-- Ventana de terminal con prompt `whoami`, avatar monograma **KC** y acento cian.
-- **Material Symbols (Google)** con subset de ~34 iconos: cada skill lleva el suyo.
-- Dark-first con toggle persistente; respeta `prefers-color-scheme` si no hay preferencia guardada.
-- Timeline de experiencia agrupada por empleador (estilo LinkedIn).
-- `@media print` mantiene el CV imprimible en blanco y negro.
+- **Bento asimétrico** con los logos de Banco Guayaquil, Integrity Solutions, Viamatica, Agrosoft Latam, Intecav/BVG, Banco Machala y ARCSA. Banco Guayaquil ocupa la tarjeta 2×2 y es el único bloque con color pleno; el resto de logos se muestra en color atenuado y se revela al hover.
+- **Paleta:** papel `#f3f4ef`, tinta `#101613`, verde pino `#0f4b3a` y el magenta de Banco Guayaquil solo dentro de su tarjeta.
+- **Tipografía:** Newsreader (nombre y titulares), Instrument Sans (texto) e IBM Plex Mono únicamente para fechas y cifras.
+- **Light-first**, sin toggle de tema: mejor para reclutadores, capturas y adjuntos.
+- Secciones orientadas a clientes: **Cómo puedo ayudar** y una banda de contacto con email, WhatsApp, LinkedIn, GitHub y descarga del PDF.
+- `prefers-reduced-motion`, foco visible y contraste AA.
 
-
----
+Los logos se usan de forma nominativa para identificar clientes y empleadores; son marcas de sus respectivos propietarios (se indica en el pie).
 
 ## ✍️ Cómo actualizar el CV
 
 1. Edita **solo** `data/cv.es.json`:
-   - `person` → nombre, titular, contacto, SEO
+   - `person` → nombre, titular, tagline, contacto, SEO
    - `profile` → párrafo de perfil
+   - `clients[]` → `name`, `logo`, `relationship`, `context`, `feature`, `tone`, `metrics` o `mark` (wordmark cuando no hay logo)
+   - `services[]` → `title`, `description`
+   - `availability` y `facts`
    - `experience[]` → `company`, `client`, `role`, `start`/`end` en formato `YYYY-MM`, `current`, `tech` (ids de `filters`), `bullets[]`
    - `education`, `skills`, `certifications`, `languages`
 2. Regenera:
@@ -72,7 +76,7 @@ Tema **terminal / dev**, no corporativo:
 python scripts/build.py
 ```
 
-3. Revisa `index.html` y `dist/Kevin_Cepeda_CV.pdf`, y haz commit de **ambos** junto con el JSON.
+3. Revisa `index.html` y `dist/Kevin_Cepeda_CV.pdf`, y haz commit de **ambos** junto con el JSON y el `.tex`.
 
 ### Reglas de contenido
 
@@ -93,11 +97,18 @@ python scripts/build.py --lang en
 
 ## 🧰 Requisitos
 
-- **Python 3.10+** (solo librería estándar)
-- **LibreOffice** (para exportar el PDF) — se detecta automáticamente en Windows, macOS y Linux
-- **Playwright** (opcional, solo para regenerar las imágenes de marca)
+- **Python 3.10+** (solo librería estándar para el build).
+- **Tectonic** (motor LaTeX portátil). No requiere permisos de administrador ni TeX Live:
 
-## 🖼️ Imágenes de marca
+```bash
+python scripts/setup_tex.py
+```
+
+El script descarga una versión fijada (`0.17.0`) en `.tools/tectonic/`, verifica su SHA-256 y la deja lista. `.tools/` está en `.gitignore`.
+
+- **Playwright** (opcional, solo para regenerar la tarjeta Open Graph y los favicons).
+
+## 🖼️ Imágenes de marca y logos
 
 `assets/og/og-source.html` es la fuente de la tarjeta Open Graph. Para regenerar los PNG:
 
@@ -108,6 +119,20 @@ python scripts/gen_assets.py
 
 Los PNG están versionados, así que **el CI no necesita Playwright**: solo se regeneran cuando cambias el diseño de la tarjeta.
 
+Los logos de `assets/logos/` se obtuvieron de los sitios oficiales. Si agregas uno nuevo, guárdalo con fondo transparente y nómbralo en minúsculas (`empresa.svg` / `empresa.png`).
+
+## 📄 CV en LaTeX
+
+- Plantilla: `templates/cv.tex`.
+- Contenido dinámico: bloques `%% CV:KEY` que `build_pdf.py` reemplaza desde el JSON.
+- Salida: `dist/Kevin_Cepeda_CV.tex` y `dist/Kevin_Cepeda_CV.pdf`.
+- Diseño ATS: una columna, texto seleccionable, fuentes Libertinus, sin tablas ni gráficos.
+- Límite: **máximo 2 páginas** (lo verifica el CI con `pdfinfo`).
+
+Para ajustar el estilo del PDF (márgenes, tamaños, colores), edita el preámbulo de `templates/cv.tex`. Para ajustar el contenido, edita el JSON.
+
+---
+
 ## ✅ Verificación
 
 ```bash
@@ -116,15 +141,24 @@ python scripts/build.py --check   # falla si index.html está desincronizado o f
 
 En CI este comando corre antes del build: si alguien edita `index.html` a mano y olvida el JSON, el pipeline falla.
 
+Comprobación local adicional del PDF:
+
+```bash
+pdfinfo dist/Kevin_Cepeda_CV.pdf | grep Pages   # debe ser <= 2
+pdftotext dist/Kevin_Cepeda_CV.pdf - | head     # el texto debe ser legible por ATS
+```
+
 ---
 
 ## 🚀 Despliegue
 
 Cada push a `main` dispara `.github/workflows/build.yml`:
 
-1. Instala LibreOffice + fuentes métricamente compatibles con Times New Roman (para que el paginado del PDF no cambie).
-2. Corre `--check` y luego `build.py`.
-3. Publica `index.html`, `css/`, `js/`, `assets/` y `dist/` en GitHub Pages.
+1. Instala `poppler-utils` y cachea Tectonic.
+2. Ejecuta `python scripts/setup_tex.py`.
+3. Corre `--check` y luego `build.py`.
+4. Verifica que el PDF no exceda 2 páginas.
+5. Publica `index.html`, `css/`, `js/`, `assets/` y `dist/` en GitHub Pages.
 
 ---
 

@@ -1,0 +1,167 @@
+% !TEX program = xelatex
+% Plantilla del CV imprimible. Los bloques delimitados por marcadores
+% son reemplazados por scripts/build_pdf.py a partir de data/cv.es.json.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=1.55cm,top=1.3cm,bottom=1.3cm,footskip=0.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{libertinus}
+
+\definecolor{ink}{HTML}{101613}
+\definecolor{muted}{HTML}{4A544F}
+\definecolor{accent}{HTML}{0F4B3A}
+\definecolor{rule}{HTML}{C9CFC6}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=accent,
+    linkcolor=accent,
+    pdfauthor={Kevin Cepeda},
+    pdftitle={Kevin Cepeda - CV},
+    pdfsubject={Ingeniero de Software Full Stack},
+    pdfkeywords={.NET 8, Angular, C\#, SQL Server, Azure DevOps, Checkmarx, OpenTelemetry}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.02}
+\raggedbottom
+
+\titleformat{\section}
+    {\normalfont\sffamily\bfseries\fontsize{9.8}{11.5}\selectfont\color{accent}}
+    {}{0pt}{}
+    [\vspace{2pt}{\color{rule}\hrule height 0.45pt}]
+\titlespacing*{\section}{0pt}{7.5pt}{4pt}
+
+\setlist[itemize]{
+    leftmargin=1.05em,
+    itemsep=1.2pt,
+    topsep=2pt,
+    parsep=0pt,
+    label=\textbullet
+}
+
+\newcommand{\cvgroup}[3]{%
+    \vspace{3.5pt}%
+    \noindent{\bfseries #1}\hfill{\footnotesize\color{muted}#2\enspace(#3)}\par
+}
+
+\newcommand{\cvprogress}[1]{%
+    \noindent{\footnotesize\itshape\color{muted}#1}\par
+}
+
+\newcommand{\cvrole}[3]{%
+    \noindent{\itshape #1}\hfill{\footnotesize\color{muted}#2}\par
+    \if\relax\detokenize{#3}\relax\else
+        \noindent{\footnotesize\color{muted}#3}\par
+    \fi
+}
+
+\newcommand{\cvproject}[4]{%
+    \vspace{2.5pt}%
+    \noindent{\bfseries #1}\hfill{\footnotesize\color{muted}#2}\par
+    {\fontsize{9.2}{11.4}\selectfont #3\par}%
+    \vspace{1pt}%
+    {\fontsize{8.1}{10}\selectfont\color{muted}#4\par}%
+}
+
+\newcommand{\cvskill}[2]{%
+    \noindent{\bfseries #1:} #2\par
+    \vspace{1.4pt}%
+}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{25}{27}\selectfont\bfseries Kevin Cepeda\par}
+\vspace{1pt}
+{\fontsize{10.4}{12.4}\selectfont\color{accent} Ingeniero de Software \& Desarrollador Full Stack\par}
+\vspace{3pt}
+{\fontsize{8.4}{9.8}\selectfont\color{muted} Guayaquil, Guayas, Ecuador \textbar{} +593 991 713 814 \textbar{} \href{mailto:cepedayupanqui.kevin@gmail.com}{cepedayupanqui.kevin@gmail.com} \textbar{} \href{https://www.linkedin.com/in/kevincepeda27/}{LinkedIn} \textbar{} \href{https://github.com/Cyborgk27}{GitHub} \textbar{} \href{https://cyborgk27.github.io/cv}{cyborgk27.github.io/cv}\par}
+\end{center}
+\vspace{-3pt}
+
+\section*{Perfil}
+{\fontsize{9.7}{12.2}\selectfont Ingeniero de Software full stack (.NET 8 / Angular) con más de 2 años construyendo sistemas para banca y recursos humanos. Migro plataformas legadas, remedio vulnerabilidades en aplicaciones críticas y hago observable la operación con OpenTelemetry. Trabajo en equipo, con criterio de producto y foco en que lo entregado siga funcionando en producción.\par}
+
+\section*{Experiencia}
+\needspace{14\baselineskip}
+\cvgroup{Integrity Solutions}{Junio 2026 -- Presente}{7 meses}
+\cvrole{Consultor de Desarrollo Full Stack}{}{Cliente: Banco Guayaquil}
+\begin{itemize}
+\item \textbf{Diseñé e implementé} la integración del gateway Qualtrics vía Nexus para la distribución automática de encuestas a postulantes internos, como proceso independiente y dentro del pipeline HCM → Talento AI, con notificaciones SQL idempotentes y trazabilidad de errores.
+\item \textbf{Lideré la migración} de servicios legados de .NET Core 3.1 a .NET 8 e implementé la observabilidad corporativa con BG.Common.Observability (OpenTelemetry + Elasticsearch), migrando 18 archivos de logging y garantizando trazabilidad distribuida (traceId / spanId / correlationId) en todos los endpoints de RR.HH.
+\item \textbf{Remedié vulnerabilidades SAST} con Checkmarx en el API de RR.HH. (XSS almacenado CRITICAL, inyección LDAP HIGH y SQL Injection, además de hardening HTTP con CSP / HSTS, autorización a nivel de función y bypass de validación SSL) y en el Portal de Talento Humano (7 hallazgos críticos de SQL Injection, más de 100 de log forging y vulnerabilidades SCA en dependencias), alineado a OWASP Top 10.
+\item \textbf{Desarrollé el Portal de Contraloría Financiera} con Angular 21 (standalone, signals, OnPush), MSAL / Entra ID y patrón BFF (Backend for Frontend) sobre Microsoft Graph / SharePoint, con pruebas unitarias en Vitest y despliegue en Docker / Helm mediante pipelines CI/CD en Azure DevOps.
+\item \textbf{Habilité el envío manual} de solicitudes al proveedor de firma digital Eclipsoft en el Portal de Talento Humano y resolví defectos críticos de negocio en Planificación de Trabajo (Horarios vs Turnos), eliminando la dependencia de franjas horarias y destrabando los procesos de firma.
+\end{itemize}
+\needspace{14\baselineskip}
+\cvgroup{Agrosoft Latam}{Diciembre 2025 -- Febrero 2026}{3 meses}
+\cvrole{Desarrollador Full Stack}{}{Cliente: XASS4 (ERP agrícola y camaronero)}
+\begin{itemize}
+\item \textbf{Desarrollé y mantuve} un sistema ERP multitenant (multi-tenancy) para el sector agrícola y camaronero, con backend en .NET 8 (ABP Framework) y frontend en Angular.
+\item \textbf{Diseñé e implementé} consultas complejas y lógica de datos optimizada en SQL Server mediante Entity Framework Core y Stored Procedures.
+\item \textbf{Construí y ajusté} el módulo de reportería especializada del sector camaronero, incluyendo el reporte crítico de aguaje.
+\item \textbf{Automaticé el despliegue} de cambios a producción (CI/CD) y soporté incidencias críticas en frontend y backend, garantizando la continuidad operativa del sistema.
+\end{itemize}
+\needspace{14\baselineskip}
+\cvgroup{Viamatica}{Mayo 2024 -- Diciembre 2025}{1 año y 8 meses}
+\cvprogress{Analista de Documentación y QA → Desarrollador Full Stack}
+\cvrole{Desarrollador Full Stack}{Noviembre 2024 -- Diciembre 2025}{Cliente: Intecav (Bolsa de Valores de Guayaquil)}
+\begin{itemize}
+\item \textbf{Desarrollé y mantuve} aplicaciones empresariales para la Bolsa de Valores de Guayaquil con C\# en el backend y Angular 14 (TypeScript, Angular Material, Tailwind CSS) en el frontend, garantizando interfaces eficientes y escalables.
+\item \textbf{Optimicé consultas complejas} en SQL Server mediante Stored Procedures y diseñé reportes especializados con RDLC, reduciendo tiempos de respuesta y dando soporte a incidencias críticas.
+\item \textbf{Lideré técnicamente al equipo} brindando orientación funcional, arquitectónica y metodológica, y supervisé la calidad del código mediante code review y aprobación de Merge Requests en GitLab.
+\item \textbf{Diseñé el marco de trabajo} para la integración y promoción de cambios (Git Flow, versionado y CI/CD) y gestioné el despliegue de versiones en producción con IIS.
+\end{itemize}
+\needspace{11\baselineskip}
+\cvrole{Desarrollador Full Stack}{Septiembre 2025 -- Octubre 2025}{Viamatica \textperiodcentered{} Cliente: Banco Machala (Módulo de Ahorro Programado)}
+\begin{itemize}
+\item \textbf{Lideré el análisis y la migración} del módulo de Ahorro Programado, planificando la transición de una interfaz en React hacia Angular, alineada con las APIs en .NET.
+\item \textbf{Analicé requerimientos funcionales} complejos y los transformé en especificaciones técnicas y maquetas de arquitectura frontend y backend.
+\item \textbf{Investigué la lógica de negocio} en sistemas legados IBM AS/400 y diseñé el flujo de datos entre la banca web moderna y el core bancario, bajo estándares de alta disponibilidad y seguridad financiera.
+\end{itemize}
+\needspace{11\baselineskip}
+\cvrole{Analista de Documentación y QA}{Mayo 2024 -- Julio 2024}{Viamatica \textperiodcentered{} Cliente: ARCSA (ERP regulatorio)}
+\begin{itemize}
+\item \textbf{Redacté documentación técnica} de múltiples módulos del ERP y produje tutoriales audiovisuales para la capacitación de usuarios finales.
+\item \textbf{Ejecuté pruebas funcionales (QA)} y coordiné reuniones diarias con el cliente, traduciendo sus necesidades en reglas de negocio claras para el equipo técnico.
+\end{itemize}
+
+\section*{Proyectos seleccionados}
+\cvproject{Portal de Contraloría Financiera}{Banca}{SPA Angular 21 (standalone, signals, OnPush) con BFF sobre Microsoft Graph y SharePoint: tableros Power BI, herramientas analíticas y descargas del área.}{Angular 21 \textperiodcentered{} MSAL / Entra ID \textperiodcentered{} BFF \textperiodcentered{} Graph API \textperiodcentered{} Vitest}
+\cvproject{Integración Qualtrics Gateway}{Banca}{Proceso automático de distribución de encuestas a postulantes internos, como servicio independiente y dentro del pipeline HCM → Talento AI.}{.NET 8 \textperiodcentered{} SQL Server \textperiodcentered{} REST \textperiodcentered{} ELMAH}
+\cvproject{Observabilidad corporativa RR.HH.}{Banca}{Migración de Serilog a BG.Common.Observability con trazas correlacionadas en Elasticsearch y exportación por OpenTelemetry.}{OpenTelemetry \textperiodcentered{} Elasticsearch \textperiodcentered{} .NET 8}
+\cvproject{Catálogos centralizados con API Key}{Titulación}{Prototipo de sistema centralizado de catálogos para eliminar la duplicidad entre los sistemas del ecosistema bursátil.}{.NET 8 \textperiodcentered{} EF Core \textperiodcentered{} PostgreSQL \textperiodcentered{} React}
+
+\section*{Educación}
+\noindent{\bfseries Universidad de Guayaquil}\hfill{\footnotesize\color{muted}Noviembre 2019 -- Agosto 2026}\par
+{\itshape Grado en Ingeniería de Software}\par
+{\fontsize{8.4}{10.6}\selectfont\color{muted} Proyecto de titulación: Sistema Centralizado de Catálogos con API Key (.NET 8, React, PostgreSQL) · Marzo 2026}\par
+
+\section*{Habilidades}
+\cvskill{Lenguajes de Programación}{C\#, TypeScript, JavaScript, SQL.}
+\cvskill{Frameworks y Librerías}{.NET 8, ASP.NET Core, ABP Framework, Angular (14+, 21 standalone), React, Angular Material, Tailwind CSS, jsPDF, RDLC.}
+\cvskill{Integraciones y APIs}{REST API / API REST, JSON, Microsoft Graph / SharePoint, Qualtrics (Nexus Gateway), MSAL / Entra ID, firma digital Eclipsoft, LDAP, ELMAH, patrón BFF (Backend for Frontend).}
+\cvskill{Bases de Datos y Servidores}{SQL Server (Stored Procedures, optimización de consultas), Entity Framework Core, IIS (Internet Information Services).}
+\cvskill{Observabilidad y DevOps}{BG.Common.Observability (OpenTelemetry / Elasticsearch), trazabilidad distribuida, Azure DevOps (pipelines CI/CD), GitLab, Git (Git Flow, branching), Docker, Helm, nginx.}
+\cvskill{Seguridad}{Checkmarx (SAST / SCA), OWASP Top 10, SQL Injection, XSS, LDAP Injection, hardening HTTP (CSP / HSTS), sanitización de salidas y parametrización SQL.}
+\cvskill{Metodologías y Prácticas}{Scrum, metodologías ágiles, Clean Code, SOLID, Clean Architecture, patrones de diseño, code review (Merge Requests), arquitectura ERP y multitenancia (multi-tenancy), gestión de requerimientos, pruebas unitarias y funcionales (QA).}
+
+\section*{Certificaciones}
+\noindent{\bfseries Foundational C\# with Microsoft} --- freeCodeCamp, 2026\par
+\noindent{\bfseries SQL} --- OpenBootcamp, 2022\par
+\noindent{\bfseries Git} --- OpenBootcamp, 2022\par
+
+\section*{Idiomas}
+\noindent{\bfseries Español}: Nativo\par
+\noindent{\bfseries Inglés técnico}: Lectura de documentación y comprensión auditiva (A2–B1 en desarrollo)\par
+
+\end{document}

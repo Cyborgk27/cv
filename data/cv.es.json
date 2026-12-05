@@ -1,14 +1,15 @@
 {
   "meta": {
     "lang": "es",
-    "updated": "2026-10-25",
+    "updated": "2026-12-04",
     "file_name": "Kevin_Cepeda_CV",
     "site_url": "https://cyborgk27.github.io/cv/"
   },
   "person": {
     "name": "Kevin Cepeda",
     "title": "Ingeniero de Software & Desarrollador Full Stack",
-    "subtitle": "Full Stack Developer · .NET 8 & Angular",
+    "subtitle": "Full Stack Developer (.NET 8 / Angular)",
+    "tagline": "Construyo y aseguro sistemas financieros y de RR.HH. Hoy, en Banco Guayaquil: migraciones a .NET 8, remediación de seguridad y observabilidad.",
     "location": "Guayaquil, Guayas, Ecuador",
     "email": "cepedayupanqui.kevin@gmail.com",
     "phone": "+593 991 713 814",
@@ -23,7 +24,94 @@
       "keywords": "Kevin Cepeda, Full Stack Developer, .NET 8, C#, Angular, TypeScript, SQL Server, Azure DevOps, Checkmarx, OWASP Top 10, OpenTelemetry, Elasticsearch, Microsoft Graph, banca, Guayaquil, Ecuador"
     }
   },
-  "profile": "Ingeniero de Software — Full Stack Developer (.NET / Angular) con más de 2 años de experiencia en sistemas empresariales del sector financiero y de recursos humanos. Experiencia comprobada en integración de servicios críticos, migración de plataformas legadas (.NET Core 3.1 → .NET 8), observabilidad con OpenTelemetry/Elasticsearch y remediación de vulnerabilidades (Checkmarx, OWASP Top 10) en aplicaciones bancarias de alta exposición. Destacado por mi capacidad de trabajo en equipo, resolución de problemas complejos e implementación de buenas prácticas de desarrollo.",
+  "profile": "Ingeniero de Software full stack (.NET 8 / Angular) con más de 2 años construyendo sistemas para banca y recursos humanos. Migro plataformas legadas, remedio vulnerabilidades en aplicaciones críticas y hago observable la operación con OpenTelemetry. Trabajo en equipo, con criterio de producto y foco en que lo entregado siga funcionando en producción.",
+  "availability": {
+    "status": "Disponible para nuevos proyectos",
+    "tile_title": "Nuevos proyectos",
+    "tile_detail": "Full-time o consultoría",
+    "detail": "Roles full-time o consultoría. Guayaquil o remoto",
+    "cta": "Hablemos"
+  },
+  "facts": [
+    "2+ años en banca y RR.HH.",
+    "Guayaquil o remoto"
+  ],
+  "clients": [
+    {
+      "name": "Banco Guayaquil",
+      "logo": "assets/logos/banco-guayaquil.svg",
+      "relationship": "Cliente actual",
+      "context": "Banca, sistemas de RR.HH.",
+      "feature": true,
+      "tone": "brand",
+      "metrics": [
+        { "value": "18", "label": "archivos migrados a observabilidad" },
+        { "value": "7", "label": "hallazgos críticos remediados" }
+      ]
+    },
+    {
+      "name": "Integrity Solutions",
+      "logo": "assets/logos/integrity-solutions.png",
+      "relationship": "Empleador",
+      "context": "Empleador, consultoría de software y riesgos",
+      "tone": "plain"
+    },
+    {
+      "name": "Viamatica",
+      "logo": "assets/logos/viamatica.png",
+      "relationship": "Empleador anterior",
+      "context": "Empleador anterior, 2024–2025",
+      "tone": "plain"
+    },
+    {
+      "name": "Agrosoft Latam",
+      "logo": "assets/logos/agrosoft-latam.svg",
+      "relationship": "Empleador anterior",
+      "context": "Empleador anterior, 2025–2026",
+      "tone": "plain"
+    },
+    {
+      "name": "Intecav · BVG",
+      "logo": "assets/logos/intecav-bvg.png",
+      "relationship": "Cliente",
+      "context": "Cliente, mercado de valores",
+      "tone": "plain"
+    },
+    {
+      "name": "Banco Machala",
+      "logo": null,
+      "mark": "Banco Machala",
+      "relationship": "Cliente",
+      "context": "Cliente, banca",
+      "tone": "plain"
+    },
+    {
+      "name": "ARCSA",
+      "logo": null,
+      "mark": "ARCSA",
+      "relationship": "Cliente",
+      "context": "Cliente, sector público",
+      "tone": "plain"
+    }
+  ],
+  "services": [
+    {
+      "title": "Desarrollo full stack",
+      "description": "APIs, SPAs y bases de datos para productos que tienen que salir y mantenerse. .NET 8, Angular, SQL Server e integraciones con Graph, Qualtrics o firma digital."
+    },
+    {
+      "title": "Modernización .NET",
+      "description": "Migración de .NET Core y Framework a .NET 8 por etapas, sin frenar la operación ni perder trazabilidad entre versiones."
+    },
+    {
+      "title": "Seguridad de aplicaciones",
+      "description": "Remediación SAST/SCA y OWASP Top 10 en aplicaciones bancarias reguladas: inyección SQL y LDAP, XSS, hardening HTTP y autorización."
+    },
+    {
+      "title": "Observabilidad",
+      "description": "OpenTelemetry y Elasticsearch para trazas correlacionadas de extremo a extremo: traceId, spanId y correlationId en cada endpoint."
+    }
+  ],
   "filters": [
     { "id": "all", "label": "Todos" },
     { "id": "net", "label": ".NET (C#)" },

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{LANG}}" data-theme="dark">
+<html lang="{{LANG}}">
 
 <head>
     <meta charset="UTF-8" />
@@ -10,6 +10,7 @@
     <meta name="keywords" content="{{META_KEYWORDS}}" />
     <meta name="author" content="{{NAME}}" />
     <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href="{{SITE_URL}}" />
 
     <meta property="og:type" content="profile" />
@@ -28,25 +29,12 @@
     <meta name="twitter:description" content="{{META_DESCRIPTION}}" />
     <meta name="twitter:image" content="{{SITE_URL}}assets/og/og-image.png" />
 
-    <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-
-    <script>
-        (function () {
-            var saved = localStorage.getItem("theme");
-            if (!saved) {
-                saved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-            }
-            document.documentElement.dataset.theme = saved;
-        })();
-    </script>
+    <meta name="theme-color" content="#F3F4EF" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" />
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&icon_names=api,arrow_outward,chat,check_circle,cloud_sync,code,dark_mode,dashboard,data_object,database,deployed_code,dns,download,folder_special,gpp_maybe,hub,layers,light_mode,mail,memory,merge,monitoring,open_in_new,palette,query_stats,school,security,shield,storage,sync,terminal,timeline,translate,web,widgets,work,workspace_premium&display=block" />
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" />
 
     <link rel="stylesheet" href="css/styles.css" />
 
@@ -63,103 +51,140 @@
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <div class="page">
-        <header class="hero">
-            <div class="terminal">
-                <div class="terminal-bar">
-                    <span class="dot dot-r"></span>
-                    <span class="dot dot-y"></span>
-                    <span class="dot dot-g"></span>
-                    <p class="terminal-path">kevin@guayaquil:~$ <span class="cmd">whoami</span></p>
-                </div>
+        <header class="masthead">
+            <a class="brand" href="#main" aria-label="{{NAME}}, ir al inicio">
+                <span class="brand-mark" aria-hidden="true">KC</span>
+                <span class="brand-name">{{NAME}}</span>
+            </a>
 
-                <div class="terminal-body">
-                    <div class="avatar" aria-hidden="true">
-                        <span>KC</span>
-                    </div>
+            <nav class="nav" aria-label="Secciones del CV">
+                <a href="#profile">Perfil</a>
+                <a href="#experience">Experiencia</a>
+                <a href="#projects">Proyectos</a>
+                <a href="#services">Servicios</a>
+                <a href="#contact">Contacto</a>
+            </nav>
 
-                    <div class="hero-text">
-                        <h1>{{NAME}}</h1>
-                        <p class="role"><span class="chev">&gt;</span> {{SUBTITLE}}</p>
-                        <p class="status">
-                            <span class="pulse" aria-hidden="true"></span>
-                            Disponible para oportunidades · {{LOCATION}}
-                        </p>
-
-                        <nav class="actions" aria-label="Enlaces de contacto y descarga">
-                            {{ACTIONS}}
-                        </nav>
-                    </div>
-                </div>
-            </div>
-
-            <ul class="stats">
-                {{STATS}}
-            </ul>
+            <a class="nav-cta" href="{{PDF_HREF}}" download>CV en PDF</a>
         </header>
 
-        <main id="main" class="layout">
-            <div class="col-main">
-                <section id="profile">
-                    <h2><span class="marker">//</span> perfil</h2>
-                    {{PROFILE}}
-                </section>
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="hero-role">{{SUBTITLE}}</p>
+                <h1>{{NAME}}</h1>
+                <p class="hero-tagline">{{TAGLINE}}</p>
 
-                <section id="experience">
-                    <h2><span class="marker">//</span> experiencia</h2>
+                <nav class="actions" aria-label="Contacto y descarga">
+                    {{ACTIONS}}
+                </nav>
 
-                    <div class="filter-container" aria-label="Filtrar experiencia por tecnología">
-                        {{FILTERS}}
-                    </div>
-
-                    {{EXPERIENCE}}
-                </section>
-
-                <section id="projects">
-                    <h2><span class="marker">//</span> proyectos</h2>
-                    <div class="projects-grid">
-                        {{PROJECTS}}
-                    </div>
-                </section>
+                <ul class="facts">
+                    {{FACTS}}
+                </ul>
             </div>
 
-            <aside class="col-side">
-                <section id="skills">
-                    <h2><span class="marker">//</span> skills</h2>
-                    {{SKILLS}}
-                </section>
+            <div class="bento" role="group" aria-label="Clientes y empleadores">
+                {{CLIENTS}}
+            </div>
+        </header>
 
-                <section id="certifications">
-                    <h2><span class="marker">//</span> certificaciones</h2>
-                    <ul class="cert-list">
-                        {{CERTIFICATIONS}}
-                    </ul>
-                </section>
+        <main id="main">
+            <div class="layout">
+                <div class="col-main">
+                    <section id="profile" class="section">
+                        <header class="section-head">
+                            <h2>Perfil</h2>
+                        </header>
+                        {{PROFILE}}
+                    </section>
 
-                <section id="education">
-                    <h2><span class="marker">//</span> educación</h2>
-                    {{EDUCATION}}
-                </section>
+                    <section id="experience" class="section">
+                        <header class="section-head">
+                            <h2>Experiencia</h2>
+                            <p class="section-note">Filtra por tecnología para ver solo lo relevante.</p>
+                        </header>
 
-                <section id="languages">
-                    <h2><span class="marker">//</span> idiomas</h2>
-                    <ul class="lang-list">
-                        {{LANGUAGES}}
-                    </ul>
-                </section>
-            </aside>
+                        <div class="filter-container" role="group" aria-label="Filtrar experiencia por tecnología">
+                            {{FILTERS}}
+                        </div>
+                        <p class="filter-status" role="status" aria-live="polite"></p>
+
+                        {{EXPERIENCE}}
+                    </section>
+
+                    <section id="projects" class="section">
+                        <header class="section-head">
+                            <h2>Proyectos</h2>
+                        </header>
+                        <div class="projects-grid">
+                            {{PROJECTS}}
+                        </div>
+                    </section>
+
+                    <section id="services" class="section">
+                        <header class="section-head">
+                            <h2>Cómo puedo ayudar</h2>
+                            <p class="section-note">Roles full-time y consultoría.</p>
+                        </header>
+                        <div class="services">
+                            {{SERVICES}}
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-side">
+                    <section id="skills" class="section">
+                        <header class="section-head">
+                            <h2>Herramientas</h2>
+                        </header>
+                        {{SKILLS}}
+                    </section>
+
+                    <section id="certifications" class="section">
+                        <header class="section-head">
+                            <h2>Certificaciones</h2>
+                        </header>
+                        <ul class="cert-list">
+                            {{CERTIFICATIONS}}
+                        </ul>
+                    </section>
+
+                    <section id="education" class="section">
+                        <header class="section-head">
+                            <h2>Educación</h2>
+                        </header>
+                        {{EDUCATION}}
+                    </section>
+
+                    <section id="languages" class="section">
+                        <header class="section-head">
+                            <h2>Idiomas</h2>
+                        </header>
+                        <ul class="lang-list">
+                            {{LANGUAGES}}
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+
+            <section id="contact" class="contact">
+                <div class="contact-copy">
+                    <p class="contact-status"><span class="pulse" aria-hidden="true"></span>{{AVAILABILITY_STATUS}}</p>
+                    <h2>¿Construimos algo juntos?</h2>
+                    <p class="contact-detail">{{AVAILABILITY_DETAIL}}</p>
+                </div>
+                <div class="contact-actions">
+                    {{CONTACT_ACTIONS}}
+                </div>
+            </section>
         </main>
 
         <footer class="site-footer">
-            <p class="footer-mono">built with <span class="hl">python</span> + <span class="hl">libreoffice</span>
-                · <span class="hl">vanilla js</span></p>
-            <p class="footer-meta">actualizado {{UPDATED}} · <a href="{{PDF_HREF}}">descargar pdf</a></p>
+            <p>{{NAME}} · {{LOCATION}}</p>
+            <p class="footer-note">Los logos de clientes y empleadores son marcas de sus respectivos propietarios.</p>
+            <p class="footer-meta">actualizado {{UPDATED}} · <a href="{{PDF_HREF}}">descargar PDF</a></p>
         </footer>
     </div>
-
-    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema visual" title="Cambiar tema">
-        <span class="material-symbols-rounded icon-sun" aria-hidden="true">light_mode</span>
-        <span class="material-symbols-rounded icon-moon" aria-hidden="true">dark_mode</span>
-    </button>
 
     <script src="js/script.js"></script>
 </body>
