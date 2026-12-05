@@ -74,8 +74,12 @@
                 <h1>{{NAME}}</h1>
                 <p class="hero-tagline">{{TAGLINE}}</p>
 
-                <nav class="actions" aria-label="Contacto y descarga">
-                    {{ACTIONS}}
+                <div class="hero-actions" role="group" aria-label="Acciones principales">
+                    {{HERO_ACTIONS}}
+                </div>
+
+                <nav class="hero-links" aria-label="Otros canales de contacto">
+                    {{HERO_LINKS}}
                 </nav>
 
                 <ul class="facts">

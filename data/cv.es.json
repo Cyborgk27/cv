@@ -36,6 +36,13 @@
     "2+ años en banca y RR.HH.",
     "Guayaquil o remoto"
   ],
+  "hero_action": {
+    "primary_label": "Descargar CV",
+    "primary_meta": "PDF · 2 páginas",
+    "secondary_label": "Hablemos de tu proyecto",
+    "secondary_meta": "WhatsApp directo",
+    "secondary_message": "Hola Kevin, vi tu portafolio y quiero conversar."
+  },
   "clients": [
     {
       "name": "Banco Guayaquil",

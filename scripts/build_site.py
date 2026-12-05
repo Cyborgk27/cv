@@ -15,6 +15,7 @@ import json
 import os
 import sys
 from datetime import date
+from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TEMPLATE = os.path.join(ROOT, "templates", "index.html.tpl")
@@ -86,16 +87,40 @@ def fmt_duration(months: int) -> str:
 # --------------------------------------------------------------------------
 # Renderizadores
 # --------------------------------------------------------------------------
-def render_actions(cv: dict, pdf_href: str) -> str:
+def render_hero_actions(cv: dict, pdf_href: str) -> str:
+    person = cv["person"]
+    hero = cv.get("hero_action", {})
+
+    whatsapp = f'https://wa.me/{person["whatsapp"]}'
+    message = hero.get("secondary_message", "").strip()
+    if message:
+        whatsapp += f"?text={quote(message)}"
+
+    primary_label = hero.get("primary_label", "Descargar CV")
+    primary_meta = hero.get("primary_meta", "")
+    secondary_label = hero.get("secondary_label", "Hablemos")
+    secondary_meta = hero.get("secondary_meta", "")
+
+    return f"""<a class="hero-action hero-action--primary" href="{esc(pdf_href)}" download>
+                        <span class="hero-action-label">{esc(primary_label)}</span>
+                        <span class="hero-action-meta">{esc(primary_meta)}</span>
+                    </a>
+                    <a class="hero-action" href="{esc(whatsapp)}" target="_blank" rel="noopener noreferrer">
+                        <span class="hero-action-label">{esc(secondary_label)}</span>
+                        <span class="hero-action-meta">{esc(secondary_meta)}</span>
+                    </a>"""
+
+
+def render_hero_links(cv: dict) -> str:
     person = cv["person"]
     items = [
-        ("btn btn--primary", pdf_href, "Descargar CV", ' download'),
-        ("btn", f'https://wa.me/{person["whatsapp"]}', "WhatsApp", ' target="_blank" rel="noopener noreferrer"'),
-        ("btn", f'mailto:{person["email"]}', "Email", ""),
+        (f'mailto:{person["email"]}', "Email", ""),
+        (person["links"]["linkedin"], "LinkedIn", ' target="_blank" rel="noopener noreferrer"'),
+        (person["links"]["github"], "GitHub", ' target="_blank" rel="noopener noreferrer"'),
     ]
     return "\n                    ".join(
-        f'<a class="{cls}" href="{esc(href)}"{extra}>{esc(label)}</a>'
-        for cls, href, label, extra in items
+        f'<a href="{esc(href)}"{extra}>{esc(label)}</a>'
+        for href, label, extra in items
     )
 
 
@@ -437,7 +462,8 @@ def render(lang: str = "es") -> dict[str, str]:
         "PDF_HREF": pdf_href,
         "UPDATED": esc(fmt_updated(cv["meta"]["updated"])),
         "JSONLD": build_jsonld(cv, site_url),
-        "ACTIONS": render_actions(cv, pdf_href),
+        "HERO_ACTIONS": render_hero_actions(cv, pdf_href),
+        "HERO_LINKS": render_hero_links(cv),
         "CONTACT_ACTIONS": render_contact_actions(cv, pdf_href),
         "FACTS": render_facts(cv),
         "CLIENTS": render_clients(cv),
